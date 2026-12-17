@@ -141,6 +141,7 @@ def pagina(arquivo, titulo, descricao, ativo, corpo, classe_body=""):
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
   <title>{titulo}</title>
   <meta name="description" content="{descricao}">
   <meta name="theme-color" content="#012E45">
