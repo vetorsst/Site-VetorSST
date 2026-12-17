@@ -6,7 +6,7 @@ import pathlib
 import sys
 
 sys.path.insert(0, str(pathlib.Path(__file__).parent))
-from conteudo import CONTATO, EDITORIAS, GOOGLE, GRUPOS, PAUTAS, SERVICOS, SIGLAS  # noqa: E402
+from conteudo import CATEGORIAS_NOTICIA, CONTATO, EDITORIAS, GOOGLE, GRUPOS, NOTICIAS, SERVICOS, SIGLAS  # noqa: E402
 
 VALORES = [
     ("Responsabilidade extrema", "vetor-escudo"),
@@ -190,18 +190,6 @@ def inicio():
             for s in SERVICOS if s["grupo"] == gid
         )
         grupos += f'<div class="grupo surge"><h3>{gnome}</h3><p>{gdesc}</p><ul>{links}</ul></div>'
-
-    imagens = ["tecido-da-marca-1920x1080.jpg", "vetor-noite-profunda-16x9.jpg", "vepro-branco-gelo-16x9.jpg"]
-    pautas = [("Sigla em 30 segundos", "As siglas de SST explicadas em uma frase.", "siglas.html")] + [(ed, ti, None) for ed, ti in PAUTAS[:2]]
-    cards = "".join(
-        f"""<article class="card-conteudo surge">
-  <div class="card-img" style="background-image:url('{{r}}assets/fundos/{img}')"></div>
-  <p class="card-tag">{ed}</p>
-  <h3>{f'<a href="{{r}}{link}">{ti}</a>' if link else ti}</h3>
-  {f'<a class="link-seta" href="{{r}}{link}">Ler {SETA}</a>' if link else '<span class="em-breve">Em breve</span>'}
-</article>"""
-        for img, (ed, ti, link) in zip(imagens, pautas)
-    )
 
     if GOOGLE["chave_api"] and GOOGLE["place_id"]:
         avaliacoes = (f'<div class="avaliacoes surge" data-chave="{GOOGLE["chave_api"]}" data-lugar="{GOOGLE["place_id"]}" aria-live="polite">'
@@ -459,7 +447,7 @@ def vepro():
     <div class="faq surge">
       <details><summary>O Vepro é outra empresa?<i></i></summary><p>Não. O Vepro faz parte da Vetor. É o sistema que a equipe da Vetor usa para acompanhar os prazos de cada empresa atendida. Por isso a assinatura: Vepro da Vetor.</p></details>
       <details><summary>Quem cuida do que o Vepro avisa?<i></i></summary><p>A equipe técnica da Vetor. O Vepro avisa, a Vetor resolve, junto com a empresa.</p></details>
-      <details id="acesso"><summary>Como a empresa acessa?<i></i></summary><p>[CONFIRMAR: forma de acesso, aplicativo e navegador.]</p></details>
+      <details id="acesso"><summary>Como a empresa acessa?<i></i></summary><p>O acesso ao Vepro é feito pelo endereço <a href="https://clientes.vetorsst.com.br" target="_blank" rel="noopener">clientes.vetorsst.com.br</a>, a partir de qualquer dispositivo com navegador de internet: computadores, notebooks, tablets e smartphones. Não é necessário instalar programa ou aplicativo.</p><p>Os usuários de cada empresa são cadastrados pela equipe da Vetor e recebem um convite por e-mail. A partir daí, o acesso é feito com e-mail e senha.</p></details>
     </div>
   </div>
 </section>
@@ -581,10 +569,22 @@ def conteudo():
     for nome, publico, desc, link in EDITORIAS:
         fim = f'<a class="link-seta" href="{{r}}{link}">Ver {SETA}</a>' if link else '<span class="em-breve">Em breve</span>'
         cartoes += f'<article class="editoria surge"><p class="editoria-publico">{publico}</p><h3>{nome}</h3><p>{desc}</p>{fim}</article>'
-    pautas = "".join(
-        f'<li class="surge"><span class="pauta-tag">{ed}</span><h3>{titulo}</h3><span class="em-breve">Em breve</span></li>'
-        for ed, titulo in PAUTAS
-    )
+    def chave(cat):
+        return cat.lower().replace(" ", "-")
+
+    itens = ""
+    for n in NOTICIAS:
+        publicada = bool(n["data"] and n["link"])
+        quando = f'<time>{n["data"]}</time>' if n["data"] else '<span class="em-breve">Em breve</span>'
+        titulo = (f'<a href="{n["link"]}" target="_blank" rel="noopener">{n["titulo"]}</a>' if publicada else n["titulo"])
+        fonte = (f'<a class="link-seta" href="{n["link"]}" target="_blank" rel="noopener">Ler{" em " + n["fonte"] if n["fonte"] else ""} {SETA}</a>' if publicada else "")
+        itens += (f'<li class="noticia surge" data-categoria="{chave(n["categoria"])}">'
+                  f'<div class="noticia-meta"><span class="noticia-cat">{n["categoria"]}</span>{quando}</div>'
+                  f'<div><h3>{titulo}</h3><p>{n["resumo"]}</p>{fonte}</div></li>')
+    filtros = '<button type="button" class="ativo" data-filtro="todas" aria-pressed="true">Todas</button>' + "".join(
+        f'<button type="button" data-filtro="{chave(c)}" aria-pressed="false">{c}</button>'
+        for c in CATEGORIAS_NOTICIA if any(n["categoria"] == c for n in NOTICIAS))
+
     corpo = topo_interno([("Conteúdo", None)], "Conteúdo",
                          "SST explicada com calma.",
                          "Textos curtos para quem cuida de uma empresa e não tem tempo de ler norma inteira. Cada um responde uma pergunta real do atendimento e termina com o próximo passo.") + f"""
@@ -595,15 +595,16 @@ def conteudo():
       <p class="lead surge">As principais siglas de Saúde e Segurança do Trabalho (SST), cada uma explicada em uma frase.</p>
       <a class="link-seta surge" href="{{r}}siglas.html">Ver todas as siglas {SETA}</a>
     </div>
-    <ul class="siglas-nuvem surge">{"".join(f'<li><a href="{{r}}siglas.html#{sg.lower().replace("-", "")}"><b>{sg}</b><span>{nome}</span></a></li>' for sg, nome, _, _ in SIGLAS[1:7])}</ul>
+    <ul class="siglas-nuvem surge">{"".join(f'<li><a href="{{r}}siglas.html#{sg.lower().replace("-", "")}"><b>{sg}</b><span>{nome}</span></a></li>' for sg, nome, _, _ in SIGLAS[1:11])}</ul>
   </div>
 </section>
 
-<section class="pautas">
+<section class="noticias" id="noticias">
   <div class="wrap">
-    <h2 class="titulo surge">Na fila de publicação.</h2>
-    <!-- [CONFIRMAR: textos revisados pelo responsável técnico antes de publicar] -->
-    <ul class="pautas-lista">{pautas}</ul>
+    <h2 class="titulo surge">Notícias de SST.</h2>
+    <p class="lead surge">Mudanças em normas, no eSocial e na fiscalização, explicadas pela equipe técnica da Vetor e sempre com a fonte oficial.</p>
+    <div class="noticias-filtros surge" role="group" aria-label="Filtrar notícias por assunto">{filtros}</div>
+    <ul class="noticias-lista">{itens}</ul>
   </div>
 </section>
 """
@@ -654,7 +655,10 @@ def carreiras():
       <h2 class="titulo surge">Vagas abertas.</h2>
     </div>
     <div class="surge">
-      <p class="lead vagas-vazio">[CONFIRMAR: lista de vagas abertas ou link da página de vagas.]</p>
+      <div class="vagas-vazio">
+        <p class="lead">As vagas abertas da Vetor são publicadas na página da empresa no LinkedIn, com a descrição de cada função e a forma de candidatura.</p>
+        <a class="link-seta" href="{CONTATO["linkedin"].rstrip("/")}/jobs/" target="_blank" rel="noopener">Ver vagas no LinkedIn {SETA}</a>
+      </div>
       <p class="lead">Não achou uma vaga para você? Mande uma mensagem com o assunto Trabalhe na Vetor. A equipe guarda o contato para as próximas oportunidades.</p>
       <a class="btn btn-noite vagas-btn" href="{{r}}contato.html?assunto=carreiras">Mandar mensagem {SETA}</a>
     </div>

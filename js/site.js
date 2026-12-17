@@ -108,3 +108,16 @@ if (caixaAval) {
   s.async = true; s.onerror = falha;
   document.head.append(s);
 }
+
+// Notícias: filtro por assunto (página Conteúdo)
+const filtrosNoticia = document.querySelector('.noticias-filtros');
+if (filtrosNoticia) {
+  filtrosNoticia.addEventListener('click', ev => {
+    const b = ev.target.closest('button[data-filtro]');
+    if (!b) return;
+    filtrosNoticia.querySelectorAll('button').forEach(x => { const on = x === b; x.classList.toggle('ativo', on); x.setAttribute('aria-pressed', on); });
+    document.querySelectorAll('.noticias-lista .noticia').forEach(li => {
+      li.hidden = b.dataset.filtro !== 'todas' && li.dataset.categoria !== b.dataset.filtro;
+    });
+  });
+}

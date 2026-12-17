@@ -10,12 +10,12 @@ CONTATO = {
     "email": "contato@vetorsst.com.br",
     "email_link": "mailto:contato@vetorsst.com.br",
     "endereco": "Porto Alegre/RS · [CONFIRMAR: endereço]",
-    "horario": "[CONFIRMAR: horário de atendimento]",
+    "horario": "Das 8h às 18h",
     "cnpj": "53.747.600/0001-84",
     "instagram": "https://www.instagram.com/vetorsst/",
     "linkedin": "https://br.linkedin.com/company/vetorsst",
     # Endereço de login do Vepro. Enquanto estiver vazio, o link "Área do cliente Vepro" não aparece no site.
-    "vepro_acesso": "",  # [CONFIRMAR: endereço de acesso do Vepro, ex.: https://...]
+    "vepro_acesso": "https://clientes.vetorsst.com.br",
 }
 
 # Avaliações do Google na página inicial (seção "O que dizem os clientes da Vetor").
@@ -261,8 +261,21 @@ EDITORIAS = [
 ]
 
 # Pautas de exemplo do guia de marca. Ainda sem texto publicado.
-PAUTAS = [
-    ("Venceu, e agora?", "O ASO venceu. Os 3 passos de hoje."),
-    ("Norma do mês", "NR-1 e risco psicossocial: o que muda."),
-    ("Mito ou verdade", "Só obra precisa de segurança do trabalho? Mito."),
+# Canal de notícias de SST (página Conteúdo). A mais recente primeiro.
+# Cada notícia: data (dd/mm/aaaa, ou "" enquanto não for publicada), categoria (uma de
+# CATEGORIAS_NOTICIA), título, resumo, nome da fonte e link (fonte oficial ou texto da Vetor).
+# Sem data e sem link, a notícia aparece como "Em breve". Passo a passo no README.md.
+# Toda notícia sobre norma, eSocial ou prazo legal passa pelo responsável técnico antes de publicar.
+CATEGORIAS_NOTICIA = ["Normas", "eSocial", "Fiscalização", "Prazos", "Mito ou verdade"]
+
+NOTICIAS = [
+    {"data": "", "categoria": "Normas", "titulo": "NR-1 e risco psicossocial: o que muda.",
+     "resumo": "[CONFIRMAR: resumo revisado pelo responsável técnico, com a portaria e o item da NR-1.]",
+     "fonte": "", "link": ""},
+    {"data": "", "categoria": "Prazos", "titulo": "O ASO venceu. Os 3 passos de hoje.",
+     "resumo": "[CONFIRMAR: resumo revisado pelo responsável técnico.]",
+     "fonte": "", "link": ""},
+    {"data": "", "categoria": "Mito ou verdade", "titulo": "Só obra precisa de segurança do trabalho? Mito.",
+     "resumo": "[CONFIRMAR: resumo revisado pelo responsável técnico.]",
+     "fonte": "", "link": ""},
 ]
