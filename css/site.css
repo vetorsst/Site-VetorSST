@@ -107,11 +107,11 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 }
 
 /* ---------- Abertura da home (tecido, sem véu: texto escuro na zona clara, guia 11.9) */
-/* Ao rolar perto do fim da abertura, a página encaixa no começo da seção seguinte,
-   sem deixar uma faixa fina do tecido aparecendo embaixo do cabeçalho. */
-html:has(.abertura) { scroll-snap-type: y proximity; }
-.abertura { scroll-snap-align: start; }
-.abertura + section { scroll-snap-align: start; scroll-margin-top: -16px; }
+/* Aberturas na altura da tela (início e Vepro): ao rolar perto do fim delas, a página
+   encaixa no começo da seção seguinte, sem deixar uma faixa fina da abertura embaixo do cabeçalho. */
+html:has(.abertura, .topo-vepro) { scroll-snap-type: y proximity; }
+.abertura, .topo-vepro { scroll-snap-align: start; }
+.abertura + section, .topo-vepro + section { scroll-snap-align: start; scroll-margin-top: -16px; }
 .abertura { position: relative; overflow: hidden; min-height: calc(100vh - var(--topo)); min-height: calc(100svh - var(--topo)); display: flex; align-items: center; background: var(--noite) url("../assets/fundos/tecido-da-marca-1920x1080.jpg") center / cover no-repeat; }
 .abertura .cunha { --w: clamp(90px, 11vw, 170px); position: absolute; width: var(--w); top: calc(var(--w) * -0.131); right: calc(var(--w) * -0.131); }
 .abertura .wrap { padding-top: 72px; padding-bottom: 96px; }
@@ -361,17 +361,29 @@ html:has(.abertura) { scroll-snap-type: y proximity; }
 /* ---------- Conteúdo */
 .destaque-siglas { padding: var(--sec) 0; }
 .em-breve { display: inline-block; align-self: flex-start; margin-top: 20px; font-size: 13px; font-weight: 500; padding: 5px 10px; border: 1px solid var(--linha); border-radius: var(--radius); color: var(--petroleo); }
-.pautas { padding: var(--sec) 0; }
-.pautas-lista { margin-top: 48px; border-top: 1px solid var(--petroleo); }
-.pautas-lista li { display: grid; grid-template-columns: 200px 1fr auto; gap: 24px; align-items: center; padding: 26px 0; border-bottom: 1px solid var(--linha); }
-.pauta-tag { font-weight: 500; font-size: 14px; }
-.pautas-lista h3 { font-size: clamp(19px, 1.8vw, 24px); }
-.pautas-lista .em-breve { margin-top: 0; }
+.noticias { padding: var(--sec) 0; }
+.noticias-filtros { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 40px; }
+.noticias-filtros button { font: inherit; font-size: 14px; font-weight: 500; color: var(--petroleo); background: var(--branco); border: 1px solid var(--linha); border-radius: var(--radius); padding: 8px 14px; cursor: pointer; transition: background-color .2s, color .2s, border-color .2s; }
+.noticias-filtros button:hover { border-color: var(--petroleo); }
+.noticias-filtros button.ativo { background: var(--petroleo); border-color: var(--petroleo); color: var(--branco); }
+.noticias-lista { list-style: none; padding: 0; margin: 24px 0 0; border-top: 1px solid var(--petroleo); }
+.noticia { display: grid; grid-template-columns: 220px 1fr; gap: 24px 48px; padding: 32px 0; border-bottom: 1px solid var(--linha); }
+.noticia[hidden] { display: none; }
+.noticia-meta { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; font-size: 14px; }
+.noticia-cat { font-weight: 600; }
+.noticia-meta .em-breve { margin-top: 0; }
+.noticia h3 { font-size: clamp(20px, 1.9vw, 26px); }
+.noticia h3 a { text-decoration: none; }
+.noticia h3 a:hover { text-decoration: underline; text-underline-offset: 4px; }
+.noticia p { margin: 10px 0 0; max-width: 70ch; }
+.noticia .link-seta { margin-top: 14px; }
 
 /* ---------- Carreiras */
 .vagas { padding: var(--sec) 0; }
 .vagas .lead:first-child { margin-top: 0; }
-.vagas-vazio { padding-bottom: 20px; border-bottom: 1px solid var(--linha); }
+.vagas-vazio { padding-bottom: 28px; margin-bottom: 8px; border-bottom: 1px solid var(--linha); }
+.vagas-vazio .lead { margin-top: 0; }
+.vagas-vazio .link-seta { margin-top: 16px; }
 .vagas-btn { margin-top: 28px; }
 
 /* ---------- Páginas legais */
@@ -417,8 +429,8 @@ html:has(.abertura) { scroll-snap-type: y proximity; }
   .vepro-faixa-grade, .servico-grade, .contato-grade, .grupo-cabeca { grid-template-columns: 1fr; gap: 32px; }
   .grupos, .passos, .caso-atos { grid-template-columns: 1fr; }
   .sec-cabeca { flex-direction: column; align-items: flex-start; }
-  .pautas-lista li { grid-template-columns: 1fr auto; gap: 6px 20px; }
-  .pauta-tag { grid-column: 1 / -1; }
+  .noticia { grid-template-columns: 1fr; gap: 10px; }
+  .noticia-meta { flex-direction: row; align-items: center; gap: 12px; }
   .valores-grade, .time-grade { grid-template-columns: 1fr 1fr; }
   .servico-lado { position: static; }
 }

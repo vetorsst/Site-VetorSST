@@ -20,6 +20,24 @@ A foto da seção "Equipe técnica" na página inicial (`assets/fotos/equipe-dou
 As páginas `privacidade.html` e `termos.html` são rascunho e precisam de revisão do jurídico.
 O link "Área do cliente Vepro" só aparece quando `CONTATO["vepro_acesso"]` em `_gerador/conteudo.py` tiver o endereço de login do Vepro.
 
+## Notícias de SST
+
+A página Conteúdo tem um canal de notícias (seção `#noticias`). As notícias ficam na lista `NOTICIAS` em `_gerador/conteudo.py`, a mais recente primeiro. Para publicar uma, acrescente no topo da lista:
+
+```python
+{"data": "17/12/2026", "categoria": "Normas",
+ "titulo": "Título curto e direto.",
+ "resumo": "Duas ou três frases explicando o que muda e para quem.",
+ "fonte": "gov.br", "link": "https://www.gov.br/..."},
+```
+
+- `categoria` precisa ser uma das `CATEGORIAS_NOTICIA` (Normas, eSocial, Fiscalização, Prazos, Mito ou verdade). O filtro da página mostra só as categorias que têm notícia.
+- Sem `data` e `link`, a notícia aparece como "Em breve" e sem link.
+- O link abre em aba nova: use a fonte oficial (gov.br, Diário Oficial, portal do eSocial) ou um texto da própria Vetor.
+- Notícia sobre norma, eSocial ou prazo legal cita a norma e o item, e passa pelo responsável técnico antes de publicar.
+
+Depois de editar, rode `python _gerador/gerar.py`.
+
 ## Avaliações do Google
 
 A seção "O que dizem os clientes da Vetor", na página inicial, mostra as avaliações do perfil da Vetor SST no Google Maps. O código já está pronto em `js/site.js` (bloco "Avaliações do Google"). Falta só a configuração.
