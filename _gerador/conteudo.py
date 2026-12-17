@@ -5,15 +5,25 @@
 # Textos técnicos e "Base legal" são rascunho para revisão do responsável técnico da Vetor.
 
 CONTATO = {
-    "whatsapp": "[CONFIRMAR: WhatsApp]",
-    "whatsapp_link": "#",
-    "email": "[CONFIRMAR: e-mail]",
-    "email_link": "#",
+    "whatsapp": "(51) 99790-5524",
+    "whatsapp_link": "https://wa.me/5551997905524",
+    "email": "contato@vetorsst.com.br",
+    "email_link": "mailto:contato@vetorsst.com.br",
     "endereco": "Porto Alegre/RS · [CONFIRMAR: endereço]",
     "horario": "[CONFIRMAR: horário de atendimento]",
-    "cnpj": "[CONFIRMAR: CNPJ]",
-    "instagram": "#",
-    "linkedin": "#",
+    "cnpj": "53.747.600/0001-84",
+    "instagram": "https://www.instagram.com/vetorsst/",
+    "linkedin": "https://br.linkedin.com/company/vetorsst",
+    # Endereço de login do Vepro. Enquanto estiver vazio, o link "Área do cliente Vepro" não aparece no site.
+    "vepro_acesso": "",  # [CONFIRMAR: endereço de acesso do Vepro, ex.: https://...]
+}
+
+# Avaliações do Google na página inicial (seção "O que dizem os clientes da Vetor").
+# Passo a passo no README.md, seção "Avaliações do Google". Enquanto os dois campos
+# estiverem vazios, a seção mostra um aviso [CONECTAR] no lugar das avaliações.
+GOOGLE = {
+    "chave_api": "",  # chave do Google Cloud (Maps JavaScript API + Places API (New)), restrita ao domínio do site
+    "place_id": "",   # Place ID do perfil da Vetor SST no Google Maps, ex.: ChIJ...
 }
 
 GRUPOS = [

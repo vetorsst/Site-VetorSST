@@ -15,7 +15,42 @@ Estilos em `css/site.css` e comportamento em `js/site.js` são editados direto.
 ## Pendências
 
 Trechos marcados com `[CONFIRMAR: ...]` esperam dado real da Vetor.
+Trechos marcados com `[CONECTAR: ...]` esperam uma integração (veja abaixo).
+A foto da seção "Equipe técnica" na página inicial (`assets/fotos/equipe-douglas.jpg`) é ilustrativa e será substituída. Para trocar, salve a nova foto no mesmo caminho (retrato, proporção 4:5) ou mude o `src` em `inicio()` no `_gerador/gerar.py`.
 As páginas `privacidade.html` e `termos.html` são rascunho e precisam de revisão do jurídico.
+O link "Área do cliente Vepro" só aparece quando `CONTATO["vepro_acesso"]` em `_gerador/conteudo.py` tiver o endereço de login do Vepro.
+
+## Avaliações do Google
+
+A seção "O que dizem os clientes da Vetor", na página inicial, mostra as avaliações do perfil da Vetor SST no Google Maps. O código já está pronto em `js/site.js` (bloco "Avaliações do Google"). Falta só a configuração.
+
+Enquanto não estiver configurada, a seção mostra o aviso `[CONECTAR: ...]`. Se a chave ou a busca falhar no site publicado, a seção inteira se esconde, sem mostrar erro ao visitante.
+
+### Como ligar
+
+1. No [Google Cloud Console](https://console.cloud.google.com/), crie um projeto da Vetor SST e ative o faturamento. A API cobra por uso e tem cota gratuita mensal: confira os valores atuais na página de preços do Google Maps Platform antes de ativar.
+2. Ative duas APIs: **Maps JavaScript API** e **Places API (New)**.
+3. Crie uma chave de API em *APIs e serviços > Credenciais* e restrinja a chave:
+   - *Restrições de aplicativo*: **Referenciadores HTTP**, só com o domínio do site (ex.: `https://www.vetorsst.com.br/*`). A chave fica visível no código da página; sem essa restrição, qualquer pessoa pode usá-la e a conta é cobrada.
+   - *Restrições de API*: só as duas APIs do passo 2.
+4. Descubra o **Place ID** do perfil da Vetor no [Place ID Finder](https://developers.google.com/maps/documentation/javascript/examples/places-placeid-finder) (busque "Vetor SST" e copie o código que começa com `ChIJ`).
+5. Preencha em `_gerador/conteudo.py`:
+   ```python
+   GOOGLE = {
+       "chave_api": "SUA_CHAVE",
+       "place_id": "ChIJ...",
+   }
+   ```
+6. Rode `python _gerador/gerar.py` e publique.
+
+Para testar no computador, abra o site por um servidor local (`python -m http.server 8000`, depois `http://localhost:8000`) e inclua `http://localhost:8000/*` nos referenciadores da chave durante o teste. Aberto direto do arquivo (`file://`), a chave restrita não funciona.
+
+### Como funciona e regras do Google
+
+- O navegador do visitante carrega a Maps JavaScript API e busca nota média, total de avaliações e as avaliações do lugar (`Place.fetchFields`). Nada é guardado no site.
+- O Google devolve no máximo 5 avaliações e escolhe quais. O site mostra até 3 que tenham texto, na ordem do Google, sem filtrar por nota.
+- As regras do Google Maps Platform pedem para mostrar o nome do autor e o texto sem edição, indicar que vêm do Google e não copiar as avaliações para o site. Não troque a busca ao vivo por texto fixo copiado do Google.
+- Se a Vetor preferir esconder a chave, publique numa hospedagem com funções no servidor (Netlify, Vercel, Cloudflare) e faça a busca por lá.
 
 ## Marca
 

@@ -6,7 +6,7 @@ import pathlib
 import sys
 
 sys.path.insert(0, str(pathlib.Path(__file__).parent))
-from conteudo import CONTATO, EDITORIAS, GRUPOS, PAUTAS, SERVICOS, SIGLAS  # noqa: E402
+from conteudo import CONTATO, EDITORIAS, GOOGLE, GRUPOS, PAUTAS, SERVICOS, SIGLAS  # noqa: E402
 
 VALORES = [
     ("Responsabilidade extrema", "vetor-escudo"),
@@ -30,6 +30,7 @@ ICO_HORA = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-wi
 # ---------------------------------------------------------------- moldura
 
 def cabecalho(r, ativo):
+    acesso = f'<a href="{CONTATO["vepro_acesso"]}" target="_blank" rel="noopener">Área do cliente Vepro</a>' if CONTATO["vepro_acesso"] else ""
     def cls(nome):
         return ' class="ativo" aria-current="page"' if ativo == nome else ""
 
@@ -42,18 +43,9 @@ def cabecalho(r, ativo):
         colunas.append(f'<div><p class="sub-titulo">{gnome}</p><ul>{itens}</ul></div>')
 
     return f"""<header class="topo" id="topo">
-  <div class="barra-util">
-    <div class="wrap">
-      <span>Assessoria de Saúde e Segurança do Trabalho · Porto Alegre/RS</span>
-      <nav aria-label="Acesso rápido">
-        <a href="{r}vepro.html#acesso">Área do cliente Vepro</a>
-        <a href="{r}contato.html?assunto=imprensa">Imprensa</a>
-      </nav>
-    </div>
-  </div>
   <div class="wrap barra-principal">
     <a class="marca" href="{r}index.html" aria-label="Vetor SST, página inicial">
-      <img src="{r}assets/logos/vetor-principal-negativa.svg" alt="Vetor SST" width="140" height="44">
+      <img src="{r}assets/logos/vetor-principal-negativa.svg" alt="Vetor SST" width="180" height="57">
     </a>
     <button class="abre-menu" aria-expanded="false" aria-controls="menu" aria-label="Abrir menu">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
@@ -72,10 +64,7 @@ def cabecalho(r, ativo):
       <a href="{r}conteudo.html"{cls("conteudo")}>Conteúdo</a>
       <a href="{r}carreiras.html"{cls("carreiras")}>Carreiras</a>
       <a class="menu-cta{" ativo" if ativo == "contato" else ""}" href="{r}contato.html">Fale com a Vetor</a>
-      <div class="menu-util">
-        <a href="{r}vepro.html#acesso">Área do cliente Vepro</a>
-        <a href="{r}contato.html?assunto=imprensa">Imprensa</a>
-      </div>
+      {f'<div class="menu-util">{acesso}</div>' if acesso else ""}
     </nav>
   </div>
 </header>"""
@@ -120,7 +109,7 @@ def rodape(r):
           <li><a href="{CONTATO["whatsapp_link"]}">{CONTATO["whatsapp"]}</a></li>
           <li><a href="{CONTATO["email_link"]}">{CONTATO["email"]}</a></li>
           <li>{CONTATO["endereco"]}</li>
-          <li class="redes"><a href="{CONTATO["linkedin"]}">LinkedIn</a><a href="{CONTATO["instagram"]}">Instagram</a></li>
+          <li class="redes"><a href="{CONTATO["linkedin"]}" target="_blank" rel="noopener">LinkedIn</a><a href="{CONTATO["instagram"]}" target="_blank" rel="noopener">Instagram</a></li>
         </ul>
       </div>
     </div>
@@ -128,7 +117,6 @@ def rodape(r):
       <span>© 2026 Vetor SST · CNPJ {CONTATO["cnpj"]}</span>
       <nav aria-label="Informações legais"><a href="{r}privacidade.html">Política de privacidade</a><a href="{r}termos.html">Termos de uso</a></nav>
     </div>
-    <p class="aviso-legal">O conteúdo deste site é informativo. Cada empresa tem o seu caso: a equipe técnica da Vetor avalia o seu.</p>
   </div>
 </footer>"""
 
@@ -215,17 +203,19 @@ def inicio():
         for img, (ed, ti, link) in zip(imagens, pautas)
     )
 
+    if GOOGLE["chave_api"] and GOOGLE["place_id"]:
+        avaliacoes = (f'<div class="avaliacoes surge" data-chave="{GOOGLE["chave_api"]}" data-lugar="{GOOGLE["place_id"]}" aria-live="polite">'
+                      '<p class="avaliacoes-carregando">Carregando avaliações do Google...</p></div>')
+    else:
+        avaliacoes = ('<div class="avaliacoes avaliacoes-pendente surge"><p>[CONECTAR: avaliações do Google pela API do Google Cloud. '
+                      'Preencher GOOGLE em _gerador/conteudo.py; passo a passo no README.md.]</p></div>')
+
     corpo = f"""
 <section class="abertura">
   <img class="cunha" src="{{r}}assets/elementos/vetor-cunha-pet.svg" alt="" aria-hidden="true">
-  <div class="wrap">
-    <img class="logo-abertura surge" src="{{r}}assets/logos/vetor-principal-positiva.svg" alt="Vetor SST" width="420" height="132">
+  <div class="wrap abertura-grade">
+    <img class="simbolo-abertura surge" src="{{r}}assets/logos/vetor-simbolo-ponta-gelo.svg" alt="" aria-hidden="true" width="460" height="427">
     <h1 class="surge">A direção certa em SST.</h1>
-    <p class="apoio surge">A Vetor SST cuida da saúde e da segurança de quem trabalha. Equipe técnica e sistema próprio para que cada prazo seja cumprido antes de vencer.</p>
-    <div class="botoes surge">
-      <a class="btn btn-noite" href="{{r}}sobre.html">Conheça a Vetor</a>
-      <a class="btn btn-contorno" href="{{r}}servicos.html">O que fazemos</a>
-    </div>
   </div>
 </section>
 
@@ -233,10 +223,11 @@ def inicio():
   <div class="wrap intro-grade">
     <div>
       <h2 class="titulo surge">Equipe técnica e sistema próprio.</h2>
+      <p class="lead surge">A Vetor SST é uma assessoria de Saúde e Segurança do Trabalho (SST) de Porto Alegre, com atendimento em todo o território brasileiro. Une equipe técnica e um sistema próprio, o Vepro, para acompanhar cada documento, exame e treinamento das empresas que atende.</p>
+      <a class="link-seta surge" href="{{r}}sobre.html">Conheça a Vetor {SETA}</a>
     </div>
     <div>
-      <p class="lead surge">A Vetor SST é uma assessoria de Saúde e Segurança do Trabalho (SST) de Porto Alegre, com atendimento no Brasil todo. Une equipe técnica e um sistema próprio, o Vepro, para acompanhar cada documento, exame e treinamento das empresas que atende.</p>
-      <a class="link-seta surge" href="{{r}}sobre.html">Conheça a Vetor {SETA}</a>
+      <figure class="intro-foto surge"><img src="{{r}}assets/fotos/equipe-douglas.jpg" alt="Integrante da equipe técnica da Vetor SST no escritório" width="900" height="1200" loading="lazy"></figure>
     </div>
   </div>
 </section>
@@ -269,7 +260,7 @@ def inicio():
       <h2 class="titulo surge">O que dizem os clientes da Vetor.</h2>
       <a class="link-seta surge" href="{{r}}clientes.html">Histórias de clientes {SETA}</a>
     </div>
-    <blockquote class="depo depo-grande surge"><p>[CONFIRMAR: depoimento real de cliente, com autorização.]</p><footer>[CONFIRMAR: nome, cargo e empresa]</footer></blockquote>
+    {avaliacoes}
   </div>
 </section>
 
@@ -313,18 +304,19 @@ def sobre():
     </div>
     <div class="prosa surge">
       <p>A Vetor SST é uma assessoria de Saúde e Segurança do Trabalho de Porto Alegre. Cuida dos programas, laudos, exames e treinamentos que as empresas precisam ter, e acompanha cada prazo num sistema próprio, o Vepro.</p>
-      <p>Atende do escritório à fábrica, da empresa pequena à prefeitura, no Brasil todo.</p>
+      <p>Atende do escritório à fábrica, da empresa pequena à prefeitura, em todo o território brasileiro.</p>
     </div>
   </div>
 </section>
 
 <section class="metodo" id="como-trabalhamos">
   <div class="wrap">
-    <h2 class="titulo surge">Mapear, avisar, resolver.</h2>
+    <h2 class="titulo surge">Mapeamos, sinalizamos e indicamos o próximo passo.</h2>
+    <p class="lead surge">Toda empresa acumula prazos de Saúde e Segurança do Trabalho: programas, laudos, exames e treinamentos, cada um com a sua validade. Quando um deles vence sem providência, a empresa fica exposta a autuações e, principalmente, a riscos para quem trabalha. O método da Vetor existe para que isso não aconteça.</p>
     <div class="passos">
-      <article class="passo surge"><img src="{{r}}assets/icones/vetor-checklist.svg" alt="" aria-hidden="true"><span class="num">01</span><h3>Mapear</h3><p>Visita técnica, conversa com quem conhece a rotina e levantamento das funções e dos riscos. O resultado é a lista do que a empresa precisa ter e de quando cada item vence.</p></article>
-      <article class="passo surge"><img src="{{r}}assets/icones/vetor-calendario.svg" alt="" aria-hidden="true"><span class="num">02</span><h3>Avisar</h3><p>Documentos, exames e treinamentos entram no Vepro com as suas datas. O aviso chega antes do vencimento, para a empresa e para a equipe da Vetor.</p></article>
-      <article class="passo surge"><img src="{{r}}assets/icones/vetor-documento-aprovado.svg" alt="" aria-hidden="true"><span class="num">03</span><h3>Resolver</h3><p>A equipe agenda, renova e registra junto com a empresa. O que foi feito fica guardado, pronto para mostrar quando pedirem.</p></article>
+      <article class="passo surge"><img src="{{r}}assets/icones/vetor-checklist.svg" alt="" aria-hidden="true"><span class="num">01</span><h3>Mapeamos</h3><p>Realizamos visita técnica, entrevistamos os responsáveis pela rotina e levantamos as funções e os riscos de cada ambiente. A empresa passa a saber exatamente o que precisa ter e até quando.</p></article>
+      <article class="passo surge"><img src="{{r}}assets/icones/vetor-calendario.svg" alt="" aria-hidden="true"><span class="num">02</span><h3>Sinalizamos</h3><p>Cada item é registrado no Vepro com a sua data de validade. Antes do vencimento, o sistema sinaliza a pendência à empresa e à equipe técnica da Vetor, com tempo para agir.</p></article>
+      <article class="passo surge"><img src="{{r}}assets/icones/vetor-documento-aprovado.svg" alt="" aria-hidden="true"><span class="num">03</span><h3>Indicamos o próximo passo</h3><p>A equipe técnica define a providência e a conduz junto com a empresa: agenda exames, renova documentos e organiza treinamentos. A pendência é encerrada antes do prazo e fica registrada, pronta para apresentação à fiscalização ou à auditoria.</p></article>
     </div>
   </div>
 </section>
@@ -335,7 +327,7 @@ def sobre():
     <p class="lead surge">Técnicos e engenheiros de segurança do trabalho, médicos do trabalho e a equipe de atendimento. [CONFIRMAR: composição do time]</p>
     <div class="time-grade">
       <!-- [CONFIRMAR: fotos reais do time. O manual pede fotos reais, nunca banco de imagem.] -->
-      <figure class="foto-vaga surge"><span>Foto do time</span></figure>
+      <figure class="time-foto surge"><img src="{{r}}assets/fotos/time-yuri-obra.jpg" alt="Integrante da equipe técnica da Vetor SST em visita a uma obra" width="720" height="900" loading="lazy"></figure>
       <figure class="foto-vaga surge"><span>Foto do time</span></figure>
       <figure class="foto-vaga surge"><span>Foto do time</span></figure>
     </div>
@@ -516,7 +508,7 @@ def contato():
       <a href="{CONTATO["email_link"]}">{ICO_MAIL}<span><b>E-mail</b>{CONTATO["email"]}</span></a>
       <div>{ICO_LOCAL}<span><b>Endereço</b>{CONTATO["endereco"]}</span></div>
       <div>{ICO_HORA}<span><b>Horário</b>{CONTATO["horario"]}</span></div>
-      <p class="canais-nota">Atendemos empresas no Brasil todo.</p>
+      <p class="canais-nota">Atendemos empresas em todo o território brasileiro.</p>
     </div>
 
     <!-- [CONFIRMAR: para onde o formulário envia. Hoje só mostra a confirmação na tela.] -->
