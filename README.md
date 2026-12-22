@@ -16,7 +16,7 @@ Estilos em `css/site.css` e comportamento em `js/site.js` são editados direto.
 
 Trechos marcados com `[CONFIRMAR: ...]` esperam dado real da Vetor.
 Trechos marcados com `[CONECTAR: ...]` esperam uma integração (veja abaixo).
-A foto da seção "Equipe técnica" na página inicial (`assets/fotos/equipe-douglas.jpg`) é ilustrativa e será substituída. Para trocar, salve a nova foto no mesmo caminho (retrato, proporção 4:5) ou mude o `src` em `inicio()` no `_gerador/gerar.py`.
+As fotos da equipe ainda não foram escolhidas. Na página inicial (seção "Equipe técnica", em `inicio()`) e em Quem somos (seção do time, em `sobre()`), os quadros `[espaço para foto]` marcam onde entram. Para colocar uma foto, salve-a em `assets/fotos/` (retrato, proporção 4:5, até uns 900 px de largura) e troque o `<figure class="... foto-espaco">` por `<figure class="intro-foto"><img src="{{r}}assets/fotos/NOME.jpg" alt="..." width="900" height="1125" loading="lazy"></figure>` (ou `time-foto` na página Quem somos).
 As páginas `privacidade.html` e `termos.html` são rascunho e precisam de revisão do jurídico.
 O link "Área do cliente Vepro" só aparece quando `CONTATO["vepro_acesso"]` em `_gerador/conteudo.py` tiver o endereço de login do Vepro.
 
