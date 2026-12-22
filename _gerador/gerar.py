@@ -220,16 +220,6 @@ def inicio():
   </div>
 </section>
 
-<section class="servicos-home">
-  <div class="wrap">
-    <div class="sec-cabeca">
-      <div><h2 class="titulo surge">Documentos, exames e treinamentos em dia.</h2></div>
-      <a class="link-seta surge" href="{{r}}servicos.html">Todos os serviços {SETA}</a>
-    </div>
-    <div class="grupos">{grupos}</div>
-  </div>
-</section>
-
 <section class="vepro-faixa">
   <div class="wrap vepro-faixa-grade">
     <div>
@@ -239,6 +229,16 @@ def inicio():
       <a class="link-seta surge" href="{{r}}vepro.html">Conheça o Vepro {SETA}</a>
     </div>
     {tela_vepro()}
+  </div>
+</section>
+
+<section class="servicos-home">
+  <div class="wrap">
+    <div class="sec-cabeca">
+      <div><h2 class="titulo surge">Documentos, exames e treinamentos em dia.</h2></div>
+      <a class="link-seta surge" href="{{r}}servicos.html">Todos os serviços {SETA}</a>
+    </div>
+    <div class="grupos">{grupos}</div>
   </div>
 </section>
 
