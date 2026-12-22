@@ -215,7 +215,7 @@ def inicio():
       <a class="link-seta surge" href="{{r}}sobre.html">Conheça a Vetor {SETA}</a>
     </div>
     <div>
-      <figure class="intro-foto surge"><img src="{{r}}assets/fotos/equipe-douglas.jpg" alt="Integrante da equipe técnica da Vetor SST no escritório" width="900" height="1200" loading="lazy"></figure>
+      <figure class="intro-foto foto-espaco surge"><span>[espaço para foto]</span></figure>
     </div>
   </div>
 </section>
@@ -315,9 +315,9 @@ def sobre():
     <p class="lead surge">Técnicos e engenheiros de segurança do trabalho, médicos do trabalho e a equipe de atendimento. [CONFIRMAR: composição do time]</p>
     <div class="time-grade">
       <!-- [CONFIRMAR: fotos reais do time. O manual pede fotos reais, nunca banco de imagem.] -->
-      <figure class="time-foto surge"><img src="{{r}}assets/fotos/time-yuri-obra.jpg" alt="Integrante da equipe técnica da Vetor SST em visita a uma obra" width="720" height="900" loading="lazy"></figure>
-      <figure class="foto-vaga surge"><span>Foto do time</span></figure>
-      <figure class="foto-vaga surge"><span>Foto do time</span></figure>
+      <figure class="time-foto foto-espaco surge"><span>[espaço para foto]</span></figure>
+      <figure class="time-foto foto-espaco surge"><span>[espaço para foto]</span></figure>
+      <figure class="time-foto foto-espaco surge"><span>[espaço para foto]</span></figure>
     </div>
   </div>
 </section>

@@ -257,9 +257,11 @@ html:has(.abertura, .topo-vepro) { scroll-snap-type: y proximity; }
 .valores-grade img { height: 38px; width: auto; }
 .time { background: var(--nevoa); padding: var(--sec) 0; }
 .time-grade { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-top: 48px; }
-.foto-vaga { margin: 0; aspect-ratio: 4 / 5; background: var(--branco) url("../assets/elementos/simbolo-em-linha-pet.svg") center / 34% no-repeat; display: flex; align-items: flex-end; padding: 20px; border: 1px solid var(--linha); }
-.foto-vaga span { font-size: 13.5px; }
 .time-foto { margin: 0; }
+/* espaço reservado para foto real (retrato 4:5) */
+.foto-espaco { aspect-ratio: 4 / 5; display: flex; align-items: center; justify-content: center; background: var(--branco); border: 1px solid var(--linha); border-radius: var(--radius); }
+.foto-espaco span { font-size: 13.5px; }
+.intro-foto.foto-espaco { width: 100%; }
 .time-foto img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; border-radius: var(--radius); }
 
 /* ---------- Vepro: marca acesa */
