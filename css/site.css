@@ -163,10 +163,10 @@ html:has(.abertura, .topo-vepro) { scroll-snap-type: y proximity; }
 .dupla { font-size: clamp(28px, 3.2vw, 42px); max-width: 16ch; }
 
 
-.prova-home { background: var(--nevoa); padding: var(--sec) 0; }
+.prova-home { background: var(--branco); padding: var(--sec) 0; }
 .prova-grade { align-items: center; }
 .depo { margin: 0; }
-.avaliacoes { background: var(--branco); padding: clamp(28px, 4vw, 48px); }
+.avaliacoes { background: var(--branco); border: 1px solid var(--linha); padding: clamp(28px, 4vw, 48px); }
 .avaliacoes-pendente p, .avaliacoes-carregando { margin: 0; font-size: 15px; }
 .aval-resumo { display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; padding-bottom: 20px; border-bottom: 1px solid var(--linha); }
 .aval-resumo strong { font-size: clamp(32px, 3vw, 40px); line-height: 1; }
