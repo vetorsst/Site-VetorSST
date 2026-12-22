@@ -574,10 +574,17 @@ def conteudo():
 
     itens = ""
     for n in NOTICIAS:
-        publicada = bool(n["data"] and n["link"])
         quando = f'<time>{n["data"]}</time>' if n["data"] else '<span class="em-breve">Em breve</span>'
-        titulo = (f'<a href="{n["link"]}" target="_blank" rel="noopener">{n["titulo"]}</a>' if publicada else n["titulo"])
-        fonte = (f'<a class="link-seta" href="{n["link"]}" target="_blank" rel="noopener">Ler{" em " + n["fonte"] if n["fonte"] else ""} {SETA}</a>' if publicada else "")
+        if n["data"] and n.get("texto"):
+            href = f'{{r}}noticias/{n["slug"]}.html'
+            titulo = f'<a href="{href}">{n["titulo"]}</a>'
+            fonte = f'<a class="link-seta" href="{href}">Ler a notícia {SETA}</a>'
+        elif n["data"] and n.get("link"):
+            externo = f'href="{n["link"]}" target="_blank" rel="noopener"'
+            titulo = f'<a {externo}>{n["titulo"]}</a>'
+            fonte = f'<a class="link-seta" {externo}>Ler{" em " + n["fonte"] if n.get("fonte") else ""} {SETA}</a>'
+        else:
+            titulo, fonte = n["titulo"], ""
         itens += (f'<li class="noticia surge" data-categoria="{chave(n["categoria"])}">'
                   f'<div class="noticia-meta"><span class="noticia-cat">{n["categoria"]}</span>{quando}</div>'
                   f'<div><h3>{titulo}</h3><p>{n["resumo"]}</p>{fonte}</div></li>')
@@ -611,6 +618,34 @@ def conteudo():
     pagina("conteudo.html", "Conteúdo · Vetor SST",
            "Textos curtos da Vetor SST sobre Saúde e Segurança do Trabalho: siglas explicadas, normas novas, prazos vencidos e mitos.",
            "conteudo", corpo)
+
+
+def noticia(n):
+    fontes = "".join(
+        f'<li><a href="{url}" target="_blank" rel="noopener">{nome}</a>{f" <span>({data})</span>" if data else ""}</li>'
+        for nome, url, data in n["fontes"])
+    corpo = topo_interno([("Conteúdo", "{r}conteudo.html"), ("Notícias", "{r}conteudo.html#noticias")],
+                         n["categoria"], n["titulo"], n["resumo"]) + f"""
+<section class="artigo">
+  <div class="wrap artigo-grade">
+    <article class="artigo-texto">
+      {n["texto"]}
+      <p class="artigo-nota">Conteúdo informativo, com orientação técnica geral. Não é parecer jurídico. A aplicação ao seu caso depende da atividade, do número de empregados e do grau de risco da empresa: <a href="{{r}}contato.html">fale com a equipe técnica da Vetor</a>.</p>
+    </article>
+    <aside class="artigo-lado">
+      <dl>
+        <dt>Publicado em</dt><dd><time>{n["data"]}</time></dd>
+        <dt>Assunto</dt><dd>{n["categoria"]}</dd>
+      </dl>
+      <p class="artigo-fontes-titulo">Fontes</p>
+      <ol class="artigo-fontes">{fontes}</ol>
+      <a class="link-seta" href="{{r}}conteudo.html#noticias">Todas as notícias {SETA}</a>
+    </aside>
+  </div>
+</section>
+"""
+    pagina(f'noticias/{n["slug"]}.html', f'{n["titulo"].rstrip(".")} · Vetor SST',
+           n["resumo"], "conteudo", corpo)
 
 
 def carreiras():
@@ -741,6 +776,9 @@ if __name__ == "__main__":
     contato()
     clientes()
     conteudo()
+    for n in NOTICIAS:
+        if n["data"] and n.get("texto"):
+            noticia(n)
     carreiras()
     privacidade()
     termos()

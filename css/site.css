@@ -378,6 +378,35 @@ html:has(.abertura, .topo-vepro) { scroll-snap-type: y proximity; }
 .noticia p { margin: 10px 0 0; max-width: 70ch; }
 .noticia .link-seta { margin-top: 14px; }
 
+/* ---------- Página de notícia */
+.artigo { padding: var(--sec) 0; }
+.artigo-grade { display: grid; grid-template-columns: 1.7fr 1fr; gap: clamp(40px, 6vw, 96px); align-items: start; }
+.artigo-texto, .artigo-lado { min-width: 0; }
+.artigo-texto { max-width: 68ch; }
+.artigo-texto > p, .artigo-texto li { font-size: clamp(17px, 1.3vw, 18.5px); }
+.artigo-texto > p + p { margin-top: 18px; }
+.artigo-texto h2 { font-size: 24px; margin: 48px 0 14px; }
+.artigo-texto ul { margin: 14px 0 0; padding-left: 22px; list-style: disc; }
+.artigo-texto li::marker { color: var(--petroleo); }
+.artigo-texto li + li { margin-top: 10px; }
+.artigo-texto ul + p { margin-top: 18px; }
+.tabela-rolagem { overflow-x: auto; margin: 8px 0 18px; }
+.artigo-texto table { width: 100%; border-collapse: collapse; font-size: 16px; }
+.artigo-texto th { text-align: left; font-weight: 600; padding: 12px 16px 12px 0; border-bottom: 2px solid var(--petroleo); }
+.artigo-texto td { padding: 12px 16px 12px 0; border-bottom: 1px solid var(--linha); }
+.artigo-nota { margin-top: 56px; padding-top: 20px; border-top: 1px solid var(--linha); font-size: 15px !important; }
+.artigo-lado { position: sticky; top: calc(var(--topo) + 24px); border-top: 3px solid var(--petroleo); padding-top: 24px; }
+.artigo-lado dl { margin: 0; }
+.artigo-lado dt { font-weight: 600; font-size: 13.5px; }
+.artigo-lado dd { margin: 4px 0 16px; font-size: 15.5px; }
+.artigo-fontes-titulo { font-weight: 600; font-size: 13.5px; padding-top: 16px; border-top: 1px solid var(--linha); }
+.artigo-fontes { margin: 10px 0 28px; padding-left: 20px; list-style: decimal; overflow-wrap: anywhere; display: grid; gap: 10px; font-size: 14.5px; }
+.artigo-fontes span { white-space: nowrap; }
+@media (max-width: 900px) {
+  .artigo-grade { grid-template-columns: 1fr; }
+  .artigo-lado { position: static; }
+}
+
 /* ---------- Carreiras */
 .vagas { padding: var(--sec) 0; }
 .vagas .lead:first-child { margin-top: 0; }

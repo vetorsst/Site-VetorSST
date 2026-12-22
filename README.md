@@ -22,19 +22,28 @@ O link "Área do cliente Vepro" só aparece quando `CONTATO["vepro_acesso"]` em 
 
 ## Notícias de SST
 
-A página Conteúdo tem um canal de notícias (seção `#noticias`). As notícias ficam na lista `NOTICIAS` em `_gerador/conteudo.py`, a mais recente primeiro. Para publicar uma, acrescente no topo da lista:
+A página Conteúdo tem um canal de notícias (seção `#noticias`). As notícias ficam na lista `NOTICIAS` em `_gerador/conteudo.py`, a mais recente primeiro. Cada notícia com texto ganha página própria em `noticias/<slug>.html`. Para publicar uma, acrescente no topo da lista:
 
 ```python
-{"data": "17/12/2026", "categoria": "Normas",
+{"data": "22/12/2026", "categoria": "Normas", "slug": "titulo-curto-sem-acento",
  "titulo": "Título curto e direto.",
- "resumo": "Duas ou três frases explicando o que muda e para quem.",
- "fonte": "gov.br", "link": "https://www.gov.br/..."},
+ "resumo": "Duas ou três frases: o que muda e para quem. Aparece na lista e no topo da página.",
+ "texto": """
+<p>Parágrafo de abertura.</p>
+<h2>Intertítulo</h2>
+<ul><li>Item de lista.</li></ul>
+""",
+ "fontes": [
+     ("Veículo: título da matéria", "https://...", "dd/mm/aaaa"),
+ ]},
 ```
 
 - `categoria` precisa ser uma das `CATEGORIAS_NOTICIA` (Normas, eSocial, Fiscalização, Prazos, Mito ou verdade). O filtro da página mostra só as categorias que têm notícia.
-- Sem `data` e `link`, a notícia aparece como "Em breve" e sem link.
-- O link abre em aba nova: use a fonte oficial (gov.br, Diário Oficial, portal do eSocial) ou um texto da própria Vetor.
-- Notícia sobre norma, eSocial ou prazo legal cita a norma e o item, e passa pelo responsável técnico antes de publicar.
+- `texto` aceita HTML simples: `<p>`, `<h2>`, `<ul>`, `<strong>` e tabela dentro de `<div class="tabela-rolagem">`.
+- `fontes` aparece ao lado do texto, com link em aba nova. Prefira a fonte oficial (gov.br, Diário Oficial, STF, portal do eSocial) e, quando não houver, imprensa reconhecida. A data pode ficar `""`.
+- Para apontar para um texto externo em vez de página própria, troque `slug`, `texto` e `fontes` por `"fonte": "gov.br", "link": "https://..."`.
+- Sem `data`, a notícia aparece como "Em breve" e sem link.
+- Notícia sobre norma, eSocial ou prazo legal cita a norma e passa pelo responsável técnico antes de publicar. Não use travessão (regra da marca).
 
 Depois de editar, rode `python _gerador/gerar.py`.
 
